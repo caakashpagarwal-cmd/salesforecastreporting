@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Forecast Report Tool</title>
+<style>
+:root{
+  --navy:#17345f;
+  --navy-2:#0f2747;
+  --blue:#2d74b7;
+  --sky:#dfefff;
+  --gold:#cfaa4a;
+  --gold-soft:#f3e4ad;
+  --green:#227847;
+  --amber:#b67a19;
+  --red:#c14439;
+  --bg:#eef4fb;
+  --card:#ffffff;
+  --text:#1f2f46;
+  --muted:#617b97;
+  --line:#cad9eb;
+  --shadow:0 12px 28px rgba(23,52,95,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(207,170,74,.18), transparent 24%),
+    linear-gradient(180deg, #f6f9fe 0%, #edf4fb 40%, #e7eef8 100%);
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:16px 28px;
+  background:linear-gradient(135deg, var(--navy-2), var(--navy));
+  color:#fff;
+  border-bottom:4px solid var(--gold);
+}
+.brand h1{
+  margin:0;
+  font-size:21px;
+  letter-spacing:.2px;
+}
+.brand p{
+  margin:4px 0 0;
+  color:#aac8e8;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+}
+.topbar-note{
+  font-size:12px;
+  color:rgba(255,255,255,.75);
+  text-align:right;
+  line-height:1.6;
+}
+.shell{
+  width:min(1380px, calc(100vw - 32px));
+  margin:24px auto 32px;
+}
+.screen{display:none}
+.screen.active{display:block}
+.hero{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:22px;
+  align-items:stretch;
+}
+.panel{
+  background:var(--card);
+  border:1px solid rgba(202,217,235,.85);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.hero-copy{
+  padding:38px 36px;
+  background:
+    linear-gradient(140deg, rgba(23,52,95,.96), rgba(45,116,183,.94)),
+    linear-gradient(90deg, transparent, rgba(255,255,255,.05));
+  color:#fff;
+  overflow:hidden;
+  position:relative;
+}
+.hero-copy::after{
+  content:"";
+  position:absolute;
+  right:-80px;
+  top:-70px;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.14);
+}
+.hero-copy h2{
+  margin:18px 0 12px;
+  font-size:42px;
+  line-height:1.08;
+}
+.hero-copy p{
+  margin:0;
+  max-width:700px;
+  line-height:1.75;
+  color:#d8e8f8;
+}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:14px;
+  margin-top:26px;
+}
+.feature{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:16px 14px;
+}
+.feature strong{
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+}
+.feature span{
+  display:block;
+  font-size:12px;
+  line-height:1.55;
+  color:#d6e5f6;
+}
+.upload-card{
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.upload-card h3{
+  margin:0 0 8px;
+  color:var(--navy);
+  font-size:24px;
+}
+.upload-card p{
+  margin:0 0 18px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.field{
+  margin-bottom:14px;
+}
+.field label{
+  display:block;
+  margin-bottom:7px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+}
+.field input{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:14px;
+  color:var(--text);
+  background:#fff;
+}
+.field input:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(45,116,183,.12);
+}
+.drop-zone{
+  position:relative;
+  border:2px dashed var(--line);
+  border-radius:18px;
+  padding:34px 22px;
+  text-align:center;
+  background:linear-gradient(180deg, #fafcff, #f4f8fd);
+  transition:.2s ease;
+}
+.drop-zone.drag{
+  border-color:var(--blue);
+  background:#edf5ff;
+}
+.drop-zone input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+}
+.drop-icon{
+  font-size:42px;
+  display:block;
+  margin-bottom:10px;
+}
+.drop-zone h4{
+  margin:0 0 8px;
+  font-size:17px;
+  color:var(--navy);
+}
+.drop-zone small{
+  color:var(--muted);
+  display:block;
+  line-height:1.55;
+}
+.file-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 12px;
+  margin-top:16px;
+  background:#eef6ff;
+  color:var(--blue);
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+.processing{
+  max-width:640px;
+  margin:90px auto;
+  padding:38px 34px;
+}
+.spinner{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  border:4px solid var(--line);
+  border-top-color:var(--blue);
+  animation:spin 1s linear infinite;
+  margin:0 auto 20px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.processing h3{
+  margin:0 0 6px;
+  color:var(--navy);
+  text-align:center;
+  font-size:28px;
+}
+.processing p{
+  margin:0 0 20px;
+  text-align:center;
+  color:var(--muted);
+}
+.step-list{
+  display:grid;
+  gap:10px;
+}
+.step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:14px;
+  background:#f4f8fd;
+  color:var(--muted);
+}
+.step-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#b7c9dc;
+}
+.step.active{
+  background:#edf5ff;
+  color:var(--blue);
+  font-weight:700;
+}
+.step.active .step-dot{background:var(--blue)}
+.step.done{
+  background:#edf8f1;
+  color:var(--green);
+  font-weight:700;
+}
+.step.done .step-dot{background:var(--green)}
+.dash-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  margin-bottom:20px;
+}
+.dash-header h2{
+  margin:0;
+  color:var(--navy);
+  font-size:32px;
+}
+.dash-header p{
+  margin:8px 0 0;
+  color:var(--muted);
+  line-height:1.6;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.btn{
+  appearance:none;
+  border:none;
+  border-radius:12px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.2px;
+  transition:.2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{
+  background:linear-gradient(135deg, var(--navy), var(--blue));
+  color:#fff;
+}
+.btn-gold{
+  background:linear-gradient(135deg, #ddc26f, var(--gold));
+  color:#2e250d;
+}
+.btn-ghost{
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--navy);
+}
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(6, minmax(0,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+.kpi{
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+}
+.kpi::after{
+  content:"";
+  position:absolute;
+  right:-18px;
+  bottom:-18px;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:rgba(23,52,95,.05);
+}
+.kpi.highlight{
+  background:linear-gradient(145deg, var(--navy-2), var(--navy));
+}
+.kpi small{
+  display:block;
+  margin-bottom:8px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.kpi strong{
+  display:block;
+  font-size:28px;
+  color:var(--navy);
+  line-height:1.12;
+}
+.kpi span{
+  display:block;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.45;
+}
+.kpi.highlight small{color:#a7c7ea}
+.kpi.highlight strong{color:#fff0ba}
+.kpi.highlight span{color:#d5e4f5}
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-bottom:18px;
+}
+.card{
+  padding:22px;
+}
+.card-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.card-title h3{
+  margin:0;
+  font-size:15px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:var(--navy);
+}
+.card-title span{
+  color:var(--muted);
+  font-size:12px;
+}
+.chart{
+  min-height:300px;
+}
+.bars{
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+  height:250px;
+  padding-top:8px;
+  flex-wrap:nowrap;
+  overflow:hidden;
+}
+.bar-col{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex:1 1 0;
+}
+.bar{
+  width:100%;
+  min-height:8px;
+  border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg, #5b9ee0, #2d74b7);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.12);
+}
+.bar.is-peak{
+  background:linear-gradient(180deg, #ead68b, #cfaa4a);
+}
+.bar-value{
+  font-size:11px;
+  color:var(--navy);
+  font-weight:700;
+}
+.bar-label{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  white-space:nowrap;
+}
+.share-list{
+  display:grid;
+  gap:12px;
+}
+.share-row{
+  display:grid;
+  grid-template-columns:minmax(0, 220px) 1fr auto;
+  gap:12px;
+  align-items:center;
+}
+.share-name{
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+}
+.share-track{
+  width:100%;
+  height:14px;
+  background:#edf3fa;
+  border-radius:999px;
+  overflow:hidden;
+}
+.share-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--navy), var(--blue));
+}
+.share-value{
+  white-space:nowrap;
+  font-size:12px;
+  color:var(--muted);
+}
+.insight-list{
+  display:grid;
+  gap:10px;
+}
+.insight{
+  display:grid;
+  grid-template-columns:30px 1fr;
+  gap:12px;
+  align-items:flex-start;
+  padding:12px 14px;
+  border-radius:14px;
+  background:#f5f9fe;
+  border-left:4px solid var(--blue);
+}
+.insight-badge{
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  font-weight:800;
+  color:var(--navy);
+  background:#e1eefc;
+}
+.insight p{
+  margin:0;
+  font-size:13px;
+  line-height:1.6;
+}
+.table-wrap{
+  overflow:auto;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+th,td{
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+th{
+  background:var(--navy);
+  color:#fff;
+  text-align:left;
+  font-size:11px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+th.num{text-align:center}
+tbody tr:nth-child(even) td{background:#f8fbff}
+td.num{text-align:center; font-variant-numeric:tabular-nums}
+td.center{text-align:center}
+.total-row td{
+  background:var(--navy-2) !important;
+  color:#fff;
+  font-weight:700;
+}
+.status{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+}
+.status-stabilized{background:#e6f5eb; color:var(--green)}
+.status-ramp{background:#fff4df; color:var(--amber)}
+.status-ongoing{background:#e7f0ff; color:var(--blue)}
+.footer-note{
+  margin-top:20px;
+  padding:16px 18px;
+  background:linear-gradient(135deg, var(--navy-2), var(--navy));
+  color:#cfe1f3;
+}
+.footer-note strong{color:#fff}
+.toast{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:50;
+  padding:12px 16px;
+  border-radius:12px;
+  background:#17345f;
+  color:#fff;
+  opacity:0;
+  transform:translateY(20px);
+  transition:.25s ease;
+  box-shadow:0 12px 28px rgba(0,0,0,.2);
+}
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+@media (max-width:1180px){
+  .kpis{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .shell{width:min(100vw - 16px, 1380px); margin:8px auto 20px}
+  .topbar{padding:14px 16px; flex-direction:column; align-items:flex-start}
+  .topbar-note{text-align:left}
+  .hero-copy h2{font-size:34px}
+  .feature-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .actions{width:100%}
+  .btn{width:100%; justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <h1>Sales Forecast Report Tool</h1>
+    <p>Upload forecast workbook • analyse locally • generate one-pager and detailed report</p>
+  </div>
+  <div class="topbar-note">
+    <div>Designed for monthly sales forecast workbooks</div>
+    <div>No API key or cloud call required</div>
+  </div>
+</div>
+
+<div class="shell">
+  <section id="upload-screen" class="screen active">
+    <div class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow">Forecast Intelligence</div>
+        <h2>Upload the sales forecast Excel and generate management-ready reports.</h2>
+        <p>This version reads the workbook locally, asks for the company name, maps entity totals from the sheet, and produces a dashboard, one-page summary, and detailed report that can also be downloaded in Word format.</p>
+        <div class="feature-grid">
+          <div class="feature">
+            <strong>Local Parsing</strong>
+            <span>Reads `.xlsx` directly in the browser and extracts month-wise totals without any Claude or API dependency.</span>
+          </div>
+          <div class="feature">
+            <strong>Management Dashboard</strong>
+            <span>Shows FY totals, monthly phasing, entity contribution, quarterly summary, product rows, and calculated insights.</span>
+          </div>
+          <div class="feature">
+            <strong>Report Buttons</strong>
+            <span>Generates a one-pager and detailed report in printable HTML on demand from the uploaded workbook.</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel upload-card">
+        <h3>Upload Forecast Workbook</h3>
+        <p>Enter the company name and upload the sales forecast workbook in `.xlsx` or `.xlsm` format. The parser works best on files that use monthly `Qty / Price / Value` blocks and total rows for each entity or business unit.</p>
+        <div class="field">
+          <label for="company-name">Company Name</label>
+          <input id="company-name" type="text" placeholder="Enter company name for the dashboard and reports">
+        </div>
+        <label class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept=".xlsx,.xlsm">
+          <span class="drop-icon">📊</span>
+          <h4>Drop the Excel file here or click to browse</h4>
+          <small>The tool will extract the months, monthly totals, product rows, entity contributions, quarterly phasing, and management commentary automatically.</small>
+          <div id="selected-file" class="file-pill" hidden>No file selected</div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section id="processing-screen" class="screen">
+    <div class="panel processing">
+      <div class="spinner"></div>
+      <h3>Analysing Workbook</h3>
+      <p>The file is being unpacked, read, and converted into a forecast model.</p>
+      <div class="step-list">
+        <div class="step" id="step-1"><span class="step-dot"></span><span>Reading the uploaded Excel file</span></div>
+        <div class="step" id="step-2"><span class="step-dot"></span><span>Extracting months and monthly value columns</span></div>
+        <div class="step" id="step-3"><span class="step-dot"></span><span>Mapping products to business entities</span></div>
+        <div class="step" id="step-4"><span class="step-dot"></span><span>Computing annual, quarterly, and MoM analytics</span></div>
+        <div class="step" id="step-5"><span class="step-dot"></span><span>Building dashboard and report content</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard-screen" class="screen">
+    <div class="dash-header">
+      <div>
+        <h2 id="dash-title">Sales Forecast Dashboard</h2>
+        <p id="dash-subtitle">Upload a forecast workbook to begin.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btn-reset" type="button">Upload Another File</button>
+        <button class="btn btn-ghost" id="btn-preview-onepager" type="button" disabled>Preview One Pager</button>
+        <button class="btn btn-ghost" id="btn-preview-detailed" type="button" disabled>Preview Detailed</button>
+        <button class="btn btn-primary" id="btn-onepager" type="button" disabled>Download One Pager Word</button>
+        <button class="btn btn-gold" id="btn-detailed" type="button" disabled>Download Detailed Word</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpi-strip"></div>
+
+    <div class="grid-2">
+      <div class="panel card">
+        <div class="card-title">
+          <h3>Monthly Revenue Trend</h3>
+          <span id="monthly-chart-caption">All amounts in INR crore</span>
+        </div>
+        <div class="chart" id="monthly-chart"></div>
+      </div>
+      <div class="panel card">
+        <div class="card-title">
+          <h3>Entity Share of Group Revenue</h3>
+          <span>Annual contribution mix</span>
+        </div>
+        <div class="chart" id="entity-share-chart"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel card">
+        <div class="card-title">
+          <h3>Quarterly Revenue Phasing</h3>
+          <span>Grouped into Q1 to Q4</span>
+        </div>
+        <div class="table-wrap">
+          <table id="quarterly-table"></table>
+        </div>
+      </div>
+      <div class="panel card">
+        <div class="card-title">
+          <h3>Management Insights</h3>
+          <span>System-generated commentary</span>
+        </div>
+        <div class="insight-list" id="insight-list"></div>
+      </div>
+    </div>
+
+    <div class="panel card" style="margin-bottom:18px">
+      <div class="card-title">
+        <h3>Business Unit Summary</h3>
+        <span>Entity-wise annual forecast and operating status</span>
+      </div>
+      <div class="table-wrap">
+        <table id="entity-table"></table>
+      </div>
+    </div>
+
+    <div class="panel card" style="margin-bottom:18px">
+      <div class="card-title">
+        <h3>Monthly Revenue Trend Table</h3>
+        <span>Group monthly phasing with MoM movement</span>
+      </div>
+      <div class="table-wrap">
+        <table id="monthly-table"></table>
+      </div>
+    </div>
+
+    <div class="panel card" style="margin-bottom:18px">
+      <div class="card-title">
+        <h3>Product-Level Forecast Rows</h3>
+        <span>Product lines captured from the uploaded sheet</span>
+      </div>
+      <div class="table-wrap">
+        <table id="product-table"></table>
+      </div>
+    </div>
+
+    <div class="panel footer-note">
+      <strong>Note:</strong> report output is generated from the workbook values available in the uploaded file. If the sheet structure changes materially, the mapping rules in this HTML may need a small update.
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const workbookState = {
+  fileName: "",
+  companyName: "",
+  analysed: null
+};
+
+const ENTITY_META = {
+  "TOTAL BADDI": {
+    displayName: "Manufacturing Unit - Baddi",
+    shortName: "Baddi",
+    type: "Manufacturing",
+    productCategory: "Films, Laminates, PVC, WPP, BOPP",
+    location: "Baddi"
+  },
+  "TOTAL ALWAR": {
+    displayName: "Manufacturing Unit - Alwar",
+    shortName: "Alwar",
+    type: "Manufacturing",
+    productCategory: "7L Film, Laminate Rolls & Pouches",
+    location: "Alwar"
+  },
+  "TOTAL RPFPL": {
+    displayName: "RPFPL",
+    shortName: "RPFPL",
+    type: "Manufacturing",
+    productCategory: "PP Fabric, Cement Bags, Job work",
+    location: "RPFPL"
+  },
+  "TOTAL MGL": {
+    displayName: "MGL Trading",
+    shortName: "MGL",
+    type: "Trading",
+    productCategory: "Trading Operations",
+    location: "Trading"
+  },
+  "TOTAL BAF": {
+    displayName: "BAF - Labels",
+    shortName: "BAF",
+    type: "Labels",
+    productCategory: "Label Division",
+    location: "Labels"
+  }
+};
+
+const dropZone = document.getElementById("drop-zone");
+const fileInput = document.getElementById("file-input");
+const companyNameInput = document.getElementById("company-name");
+const selectedFile = document.getElementById("selected-file");
+const toast = document.getElementById("toast");
+
+dropZone.addEventListener("dragover", event => {
+  event.preventDefault();
+  dropZone.classList.add("drag");
+});
+
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag"));
+
+dropZone.addEventListener("drop", event => {
+  event.preventDefault();
+  dropZone.classList.remove("drag");
+  const file = event.dataTransfer.files && event.dataTransfer.files[0];
+  if (file) {
+    fileInput.files = event.dataTransfer.files;
+    handleFile(file);
+  }
+});
+
+fileInput.addEventListener("change", event => {
+  const file = event.target.files && event.target.files[0];
+  if (file) handleFile(file);
+});
+
+document.getElementById("btn-reset").addEventListener("click", resetTool);
+document.getElementById("btn-preview-onepager").addEventListener("click", () => openReportWindow("onepager"));
+document.getElementById("btn-preview-detailed").addEventListener("click", () => openReportWindow("detailed"));
+document.getElementById("btn-onepager").addEventListener("click", () => downloadWordReport("onepager"));
+document.getElementById("btn-detailed").addEventListener("click", () => downloadWordReport("detailed"));
+
+function setStep(stepNumber, status) {
+  for (let i = 1; i <= 5; i += 1) {
+    const step = document.getElementById(`step-${i}`);
+    step.classList.remove("active", "done");
+    if (status === "active" && i === stepNumber) step.classList.add("active");
+    if (status === "done" && i === stepNumber) step.classList.add("done");
+  }
+}
+
+function markStepDone(stepNumber) {
+  document.getElementById(`step-${stepNumber}`).classList.remove("active");
+  document.getElementById(`step-${stepNumber}`).classList.add("done");
+}
+
+function activateStep(stepNumber) {
+  document.getElementById(`step-${stepNumber}`).classList.add("active");
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+  document.getElementById(screenId).classList.add("active");
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function resetTool() {
+  workbookState.fileName = "";
+  workbookState.companyName = "";
+  workbookState.analysed = null;
+  fileInput.value = "";
+  companyNameInput.value = "";
+  selectedFile.hidden = true;
+  document.getElementById("btn-onepager").disabled = true;
+  document.getElementById("btn-detailed").disabled = true;
+  document.getElementById("btn-preview-onepager").disabled = true;
+  document.getElementById("btn-preview-detailed").disabled = true;
+  showScreen("upload-screen");
+}
+
+async function handleFile(file) {
+  if (!file) return;
+  if (!/\.(xlsx|xlsm)$/i.test(file.name)) {
+    showToast("Please upload an Excel workbook in .xlsx or .xlsm format.");
+    return;
+  }
+  const companyName = companyNameInput.value.trim();
+  if (!companyName) {
+    showToast("Please enter the company name first.");
+    companyNameInput.focus();
+    return;
+  }
+
+  workbookState.fileName = file.name;
+  workbookState.companyName = companyName;
+  selectedFile.hidden = false;
+  selectedFile.textContent = `Selected: ${file.name}`;
+  showScreen("processing-screen");
+
+  try {
+    activateStep(1);
+    const workbook = await readWorkbook(file);
+    markStepDone(1);
+
+    activateStep(2);
+    const rawSheet = extractPrimarySheet(workbook);
+    const monthConfig = extractMonthConfig(rawSheet);
+    markStepDone(2);
+
+    activateStep(3);
+    const analysed = buildForecastModel(rawSheet, monthConfig, file.name);
+    markStepDone(3);
+
+    activateStep(4);
+    enrichForecastModel(analysed);
+    markStepDone(4);
+
+    activateStep(5);
+    workbookState.analysed = analysed;
+    renderDashboard(analysed);
+    markStepDone(5);
+
+    document.getElementById("btn-onepager").disabled = false;
+    document.getElementById("btn-detailed").disabled = false;
+    document.getElementById("btn-preview-onepager").disabled = false;
+    document.getElementById("btn-preview-detailed").disabled = false;
+    setTimeout(() => showScreen("dashboard-screen"), 250);
+    showToast("Workbook analysed successfully.");
+  } catch (error) {
+    console.error(error);
+    showScreen("upload-screen");
+    showToast(error.message || "Unable to read this workbook.");
+  }
+}
+
+async function readWorkbook(file) {
+  const buffer = await file.arrayBuffer();
+  const zipEntries = await unzipEntries(buffer);
+  const workbookXml = getEntryText(zipEntries, "xl/workbook.xml");
+  const relsXml = getEntryText(zipEntries, "xl/_rels/workbook.xml.rels");
+  const sharedStringsXml = getOptionalEntryText(zipEntries, "xl/sharedStrings.xml");
+
+  const workbookDoc = parseXml(workbookXml);
+  const relsDoc = parseXml(relsXml);
+  const sharedStrings = sharedStringsXml ? parseSharedStrings(parseXml(sharedStringsXml)) : [];
+  const sheetTargets = getSheetTargets(workbookDoc, relsDoc);
+  if (!sheetTargets.length) {
+    throw new Error("No worksheet found in the uploaded workbook.");
+  }
+
+  const sheets = sheetTargets.map(target => {
+    const targetPath = target.target || "";
+    const normalised = targetPath.startsWith("xl/") ? targetPath : `xl/${targetPath.replace(/^\/+/, "")}`;
+    const xml = getEntryText(zipEntries, normalised);
+    return {
+      name: target.name,
+      rows: parseSheetRows(parseXml(xml), sharedStrings)
+    };
+  });
+
+  return { sheets };
+}
+
+async function unzipEntries(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  const view = new DataView(arrayBuffer);
+  let eocdOffset = -1;
+  for (let i = bytes.length - 22; i >= 0; i -= 1) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) {
+    throw new Error("The uploaded file is not a valid .xlsx workbook.");
+  }
+
+  const totalEntries = view.getUint16(eocdOffset + 10, true);
+  const centralDirOffset = view.getUint32(eocdOffset + 16, true);
+  const entries = new Map();
+  let cursor = centralDirOffset;
+
+  for (let index = 0; index < totalEntries; index += 1) {
+    if (view.getUint32(cursor, true) !== 0x02014b50) {
+      throw new Error("Workbook zip structure could not be read.");
+    }
+
+    const compression = view.getUint16(cursor + 10, true);
+    const compressedSize = view.getUint32(cursor + 20, true);
+    const fileNameLength = view.getUint16(cursor + 28, true);
+    const extraLength = view.getUint16(cursor + 30, true);
+    const commentLength = view.getUint16(cursor + 32, true);
+    const localHeaderOffset = view.getUint32(cursor + 42, true);
+    const fileName = decodeText(bytes.slice(cursor + 46, cursor + 46 + fileNameLength));
+
+    const localHeaderFileNameLength = view.getUint16(localHeaderOffset + 26, true);
+    const localExtraLength = view.getUint16(localHeaderOffset + 28, true);
+    const dataStart = localHeaderOffset + 30 + localHeaderFileNameLength + localExtraLength;
+    const compressedData = bytes.slice(dataStart, dataStart + compressedSize);
+    const data = await decompressZipEntry(compressedData, compression);
+
+    entries.set(fileName, data);
+    cursor += 46 + fileNameLength + extraLength + commentLength;
+  }
+
+  return entries;
+}
+
+async function decompressZipEntry(data, compression) {
+  if (compression === 0) return data;
+  if (compression !== 8) {
+    throw new Error(`Unsupported workbook compression method: ${compression}`);
+  }
+  if (typeof DecompressionStream === "undefined") {
+    throw new Error("This browser cannot unzip .xlsx files locally. Please open the tool in a current version of Microsoft Edge or Chrome.");
+  }
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  const output = await new Response(stream).arrayBuffer();
+  return new Uint8Array(output);
+}
+
+function getEntryText(entries, key) {
+  const data = entries.get(key);
+  if (!data) throw new Error(`Workbook entry not found: ${key}`);
+  return decodeText(data);
+}
+
+function getOptionalEntryText(entries, key) {
+  const data = entries.get(key);
+  return data ? decodeText(data) : "";
+}
+
+function decodeText(uint8Array) {
+  return new TextDecoder("utf-8").decode(uint8Array);
+}
+
+function parseXml(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  const parserError = doc.querySelector("parsererror");
+  if (parserError) {
+    throw new Error("Workbook XML could not be parsed.");
+  }
+  return doc;
+}
+
+function parseSharedStrings(doc) {
+  return [...doc.getElementsByTagNameNS("*", "si")].map(si => {
+    return [...si.getElementsByTagNameNS("*", "t")].map(node => node.textContent || "").join("");
+  });
+}
+
+function getSheetTargets(workbookDoc, relsDoc) {
+  const relationMap = new Map(
+    [...relsDoc.getElementsByTagNameNS("*", "Relationship")].map(rel => [
+      rel.getAttribute("Id"),
+      rel.getAttribute("Target")
+    ])
+  );
+
+  return [...workbookDoc.getElementsByTagNameNS("*", "sheet")].map(sheet => ({
+    name: sheet.getAttribute("name") || "Sheet",
+    nameId: sheet.getAttribute("r:id") || sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id"),
+    target: relationMap.get(sheet.getAttribute("r:id") || sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id")) || ""
+  }));
+}
+
+function parseSheetRows(doc, sharedStrings) {
+  const rows = [];
+  const rowNodes = [...doc.getElementsByTagNameNS("*", "row")];
+  rowNodes.forEach(rowNode => {
+    const cellMap = {};
+    [...rowNode.getElementsByTagNameNS("*", "c")].forEach(cell => {
+      const ref = cell.getAttribute("r") || "";
+      const column = ref.replace(/\d+/g, "");
+      const type = cell.getAttribute("t") || "";
+      let value = "";
+
+      if (type === "inlineStr") {
+        value = [...cell.getElementsByTagNameNS("*", "t")].map(node => node.textContent || "").join("");
+      } else {
+        const valueNode = cell.getElementsByTagNameNS("*", "v")[0];
+        value = valueNode ? valueNode.textContent || "" : "";
+        if (type === "s") {
+          value = sharedStrings[Number(value)] || "";
+        }
+      }
+
+      cellMap[column] = value;
+    });
+    rows.push(cellMap);
+  });
+  return rows;
+}
+
+function extractPrimarySheet(workbook) {
+  const firstSheet = workbook.sheets[0];
+  if (!firstSheet || !firstSheet.rows.length) {
+    throw new Error("The workbook does not contain readable sales forecast rows.");
+  }
+  return firstSheet.rows;
+}
+
+function extractMonthConfig(rows) {
+  const firstRow = rows[0] || {};
+  const secondRow = rows[1] || {};
+  const valueColumns = [];
+  const qtyColumns = [];
+  const priceColumns = [];
+
+  const allColumns = Object.keys(secondRow).sort(compareExcelColumns);
+  allColumns.forEach(column => {
+    const header = normaliseText(secondRow[column]);
+    if (header === "QTY") qtyColumns.push(column);
+    if (header === "PRICE") priceColumns.push(column);
+    if (header === "VALUE") valueColumns.push(column);
+  });
+
+  if (!valueColumns.length) {
+    throw new Error("The tool could not detect the month-wise VALUE columns.");
+  }
+
+  const months = valueColumns.map((valueColumn, index) => {
+    const qtyColumn = qtyColumns[index];
+    const serialColumn = qtyColumn || valueColumn;
+    const serial = Number(firstRow[serialColumn]);
+    return excelSerialToMonthYear(serial);
+  });
+
+  return { months, valueColumns, qtyColumns, priceColumns };
+}
+
+function buildForecastModel(rows, monthConfig, fileName) {
+  const totalRows = [];
+  rows.forEach((row, index) => {
+    const label = normaliseText(row.A);
+    if (label.startsWith("TOTAL ") || label === "GRAND TOTAL") {
+      totalRows.push({ label, row, index });
+    }
+  });
+
+  const entities = [];
+  const projectionIndex = rows.findIndex(row => normaliseText(row.A) === "PROJECTIONS");
+  let segmentStart = projectionIndex >= 0 ? projectionIndex + 1 : 5;
+  totalRows.forEach(total => {
+    if (total.label === "GRAND TOTAL") return;
+    const products = rows
+      .slice(segmentStart, total.index)
+      .filter(candidate => isProductRow(candidate));
+    entities.push(buildEntity(total, products, monthConfig));
+    segmentStart = total.index + 1;
+  });
+
+  const grandTotalRow = totalRows.find(item => item.label === "GRAND TOTAL");
+  if (!grandTotalRow) {
+    throw new Error("The workbook does not contain a GRAND TOTAL row.");
+  }
+
+  return {
+    title: workbookState.companyName || "Sales Forecast Report",
+    subtitle: "Sales Forecast Summary Report",
+    period: inferPeriod(monthConfig.months),
+    sourceFile: fileName,
+    months: monthConfig.months,
+    entities,
+    grandTotalMonthly: extractMonthlyValues(grandTotalRow.row, monthConfig.valueColumns, 1),
+    grandTotalAnnual: extractMonthlyValues(grandTotalRow.row, monthConfig.valueColumns, 1).reduce((sum, value) => sum + value, 0),
+    priceRange: getPriceRange(entities),
+    generatedOn: new Date()
+  };
+}
+
+function buildEntity(totalRowData, products, monthConfig) {
+  const meta = ENTITY_META[totalRowData.label] || {
+    displayName: totalRowData.label.replace(/^TOTAL\s+/, ""),
+    shortName: totalRowData.label.replace(/^TOTAL\s+/, ""),
+    type: "Other",
+    productCategory: "Sales Forecast",
+    location: "Other"
+  };
+
+  const monthlyRevenue = extractMonthlyValues(totalRowData.row, monthConfig.valueColumns, 1);
+  const monthlyQty = extractMonthlyValues(totalRowData.row, monthConfig.qtyColumns, 1);
+  const annualRevenue = monthlyRevenue.reduce((sum, value) => sum + value, 0);
+  const annualQty = monthlyQty.reduce((sum, value) => sum + value, 0);
+  const firstActiveMonthIndex = monthlyRevenue.findIndex(value => value > 0);
+  const peakMonthlyRevenue = Math.max(...monthlyRevenue);
+  const peakQty = Math.max(...monthlyQty, 0);
+  const entityName = localizeEntityName(meta.displayName, meta.shortName);
+
+  const productRows = products.map(product => {
+    const monthlyValueRs = extractMonthlyValues(product, monthConfig.valueColumns, 1000);
+    const prices = extractMonthlyValues(product, monthConfig.priceColumns, 1);
+    const qty = extractMonthlyValues(product, monthConfig.qtyColumns, 1);
+    return {
+      name: String(product.A || "").trim(),
+      avgPrice: averageNonZero(prices),
+      monthlyValueRs,
+      annualValueRs: monthlyValueRs.reduce((sum, value) => sum + value, 0),
+      qtyPerMonth: averageNonZero(qty),
+      peakQty: Math.max(...qty, 0)
+    };
+  }).filter(item => item.name);
+
+  return {
+    code: totalRowData.label,
+    name: entityName,
+    shortName: meta.shortName,
+    type: meta.type,
+    productCategory: meta.productCategory,
+    location: meta.location,
+    status: deriveStatus(meta.shortName, firstActiveMonthIndex, monthConfig.months),
+    monthlyRevenue,
+    monthlyQty,
+    annualRevenue,
+    annualQty,
+    peakMonthlyRevenue,
+    peakQty,
+    productRows,
+    notes: deriveEntityNotes(meta.shortName, firstActiveMonthIndex, monthConfig.months, peakQty, peakMonthlyRevenue)
+  };
+}
+
+function enrichForecastModel(model) {
+  model.quarters = buildQuarterlySummary(model);
+  model.largestEntity = model.entities.reduce((best, entity) => entity.annualRevenue > best.annualRevenue ? entity : best, model.entities[0]);
+  model.avgMonthlyRevenue = model.grandTotalAnnual / model.months.length;
+  model.lastMonthRunRateAnnualised = (model.grandTotalMonthly[model.grandTotalMonthly.length - 1] || 0) * 12;
+  model.manufacturingLocationCount = new Set(model.entities.filter(entity => entity.type === "Manufacturing").map(entity => entity.location).filter(Boolean)).size;
+  model.peakMonthIndex = model.grandTotalMonthly.indexOf(Math.max(...model.grandTotalMonthly));
+  model.momSeries = model.grandTotalMonthly.map((value, index, array) => {
+    if (index === 0 || !array[index - 1]) return null;
+    return ((value - array[index - 1]) / array[index - 1]) * 100;
+  });
+  model.peakMomIndex = model.momSeries.reduce((bestIndex, value, index, array) => {
+    if (value == null) return bestIndex;
+    return array[bestIndex] == null || value > array[bestIndex] ? index : bestIndex;
+  }, 1);
+  model.insights = buildInsights(model);
+}
+
+function buildQuarterlySummary(model) {
+  return [0, 1, 2, 3].map(qIndex => {
+    const start = qIndex * 3;
+    const end = start + 3;
+    const entityTotals = model.entities.map(entity => entity.monthlyRevenue.slice(start, end).reduce((sum, value) => sum + value, 0));
+    const total = entityTotals.reduce((sum, value) => sum + value, 0);
+    return {
+      label: `Q${qIndex + 1} (${model.months[start]} to ${model.months[end - 1]})`,
+      total,
+      entityTotals,
+      commentary: buildQuarterCommentary(qIndex, model, total)
+    };
+  });
+}
+
+function buildQuarterCommentary(qIndex, model, total) {
+  if (qIndex === 0) {
+    const ramps = model.entities
+      .filter(entity => entity.status.startsWith("Ramp-up"))
+      .map(entity => `${entity.shortName} ${entity.status.replace("Ramp-up ", "from ")}`)
+      .join(", ");
+    return ramps ? `Ramp-up phase with ${ramps}.` : "Opening quarter of the forecast period.";
+  }
+  if (qIndex === 1) return "Rapid build phase as manufacturing lines move toward steady state.";
+  if (qIndex === 2) return "Steady-state run-rate achieved across core units.";
+  return `Full-year stability maintained with quarterly revenue of ${formatCrore(total)}.`;
+}
+
+function buildInsights(model) {
+  const largest = model.largestEntity;
+  const peakMom = model.momSeries[model.peakMomIndex];
+  const activeRamps = model.entities.filter(entity => entity.status.startsWith("Ramp-up"));
+  const stableMonth = model.months[model.peakMonthIndex];
+  const priceText = model.priceRange.min && model.priceRange.max
+    ? `Selling price assumptions in the workbook broadly range from Rs ${formatNumber(model.priceRange.min)} to Rs ${formatNumber(model.priceRange.max)} per unit/kg.`
+    : "Selling prices appear flat across the uploaded workbook and should be reviewed for commodity-linked lines.";
+
+  const insights = [
+    `${largest.name} is the largest contributor at ${formatCrore(largest.annualRevenue)} (${formatPercent(largest.annualRevenue / model.grandTotalAnnual)}) of group revenue.`,
+    activeRamps.length
+      ? `${activeRamps.map(entity => `${entity.shortName} ${entity.status.toLowerCase()}`).join(" and ")} drive the early phase revenue build-up in the year.`
+      : "The uploaded forecast shows an established base with limited commissioning risk.",
+    `Group revenue rises from ${formatCrore(model.grandTotalMonthly[0])} in ${model.months[0]} to ${formatCrore(model.grandTotalMonthly[model.months.length - 1])} in ${model.months[model.months.length - 1]}, implying an annualised run-rate of ${formatCrore(model.lastMonthRunRateAnnualised)}.`,
+    peakMom != null
+      ? `The sharpest month-on-month increase occurs in ${model.months[model.peakMomIndex]} at ${formatSignedPercent(peakMom)}, indicating the main revenue inflection point.`
+      : "Month-on-month growth could not be derived from the uploaded workbook.",
+    `${model.months[model.peakMonthIndex]} is the highest monthly revenue point at ${formatCrore(model.grandTotalMonthly[model.peakMonthIndex])}, after which the forecast broadly stabilises.`,
+    priceText
+  ];
+
+  return insights.slice(0, 6);
+}
+
+function deriveStatus(shortName, firstActiveMonthIndex, months) {
+  if (shortName === "BAF" || shortName === "MGL") return "Ongoing";
+  if (firstActiveMonthIndex <= 0) return "Stabilized";
+  return `Ramp-up ${months[firstActiveMonthIndex]}`;
+}
+
+function deriveEntityNotes(shortName, firstActiveMonthIndex, months, peakQty, peakRevenue) {
+  if (shortName === "Baddi") return `Existing manufacturing base with peak monthly volume of about ${formatNumber(peakQty)} and monthly revenue up to ${formatCrore(peakRevenue)}.`;
+  if (shortName === "Alwar") return `Expansion unit commencing from ${months[firstActiveMonthIndex] || months[0]} and stabilising through the year.`;
+  if (shortName === "RPFPL") return "Fabric and bag lines scale materially and become a major contributor in the forecast.";
+  if (shortName === "MGL") return "Non-manufacturing trading stream with a largely stable monthly profile.";
+  if (shortName === "BAF") return "Labels division providing steady recurring revenue through the year.";
+  return "Derived from the uploaded forecast workbook.";
+}
+
+function localizeEntityName(baseName, shortName) {
+  const companyName = workbookState.companyName || "";
+  if (!companyName) return baseName;
+  if (shortName === "Baddi" || shortName === "Alwar") return `${companyName} - ${shortName}`;
+  return baseName;
+}
+
+function renderDashboard(model) {
+  document.getElementById("dash-title").textContent = `${model.title} - Sales Forecast Dashboard`;
+  document.getElementById("dash-subtitle").textContent = `${model.period} • ${model.entities.length} business entities • ${model.months.length} months • generated from ${model.sourceFile}`;
+
+  renderKpis(model);
+  renderMonthlyChart(model);
+  renderEntityShare(model);
+  renderQuarterlyTable(model);
+  renderInsights(model);
+  renderEntityTable(model);
+  renderMonthlyTable(model);
+  renderProductTable(model);
+}
+
+function renderKpis(model) {
+  const kpis = [
+    {
+      label: "Consolidated Annual Forecast",
+      value: formatCrore(model.grandTotalAnnual),
+      sub: formatCurrency(model.grandTotalAnnual),
+      highlight: true
+    },
+    {
+      label: "Average Monthly Revenue",
+      value: formatCrore(model.avgMonthlyRevenue),
+      sub: `Across ${model.months.length} forecast months`
+    },
+    {
+      label: "Annualised Run-Rate",
+      value: formatCrore(model.lastMonthRunRateAnnualised),
+      sub: `Based on ${model.months[model.months.length - 1]}`
+    },
+    {
+      label: "Peak Revenue Month",
+      value: model.months[model.peakMonthIndex],
+      sub: formatCrore(model.grandTotalMonthly[model.peakMonthIndex])
+    },
+    {
+      label: "Largest Entity",
+      value: model.largestEntity.shortName,
+      sub: `${formatPercent(model.largestEntity.annualRevenue / model.grandTotalAnnual)} of group revenue`
+    },
+    {
+      label: "Price Assumption Range",
+      value: model.priceRange.min ? `Rs ${formatNumber(model.priceRange.min)} - ${formatNumber(model.priceRange.max)}` : "N/A",
+      sub: "Average observed unit price range"
+    }
+  ];
+
+  document.getElementById("kpi-strip").innerHTML = kpis.map(kpi => `
+    <div class="panel kpi ${kpi.highlight ? "highlight" : ""}">
+      <small>${escapeHtml(kpi.label)}</small>
+      <strong>${escapeHtml(kpi.value)}</strong>
+      <span>${escapeHtml(kpi.sub)}</span>
+    </div>
+  `).join("");
+}
+
+function renderMonthlyChart(model) {
+  const peak = Math.max(...model.grandTotalMonthly);
+  document.getElementById("monthly-chart").innerHTML = `
+    <div class="bars">
+      ${model.months.map((month, index) => {
+        const value = model.grandTotalMonthly[index];
+        const height = peak ? Math.max(10, Math.round((value / peak) * 190)) : 10;
+        return `
+          <div class="bar-col">
+            <div class="bar-value">${escapeHtml(formatCroreShort(value))}</div>
+            <div class="bar ${value === peak ? "is-peak" : ""}" style="height:${height}px"></div>
+            <div class="bar-label">${escapeHtml(month)}</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderEntityShare(model) {
+  document.getElementById("entity-share-chart").innerHTML = `
+    <div class="share-list">
+      ${model.entities.map(entity => {
+        const share = model.grandTotalAnnual ? (entity.annualRevenue / model.grandTotalAnnual) * 100 : 0;
+        return `
+          <div class="share-row">
+            <div class="share-name">${escapeHtml(entity.name)}</div>
+            <div class="share-track"><div class="share-fill" style="width:${share.toFixed(1)}%"></div></div>
+            <div class="share-value">${escapeHtml(formatCrore(entity.annualRevenue))} • ${share.toFixed(1)}%</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderQuarterlyTable(model) {
+  const rows = [
+    `<thead><tr><th>Quarter</th>${model.entities.map(entity => `<th>${escapeHtml(entity.shortName)}</th>`).join("")}<th>Grand Total</th><th>Commentary</th></tr></thead>`,
+    "<tbody>",
+    ...model.quarters.map(quarter => `
+      <tr>
+        <td>${escapeHtml(quarter.label)}</td>
+        ${quarter.entityTotals.map(value => `<td class="num">${escapeHtml(formatCrore(value))}</td>`).join("")}
+        <td class="num"><strong>${escapeHtml(formatCrore(quarter.total))}</strong></td>
+        <td>${escapeHtml(quarter.commentary)}</td>
+      </tr>
+    `),
+    `<tr class="total-row"><td>FY Total</td>${model.entities.map(entity => `<td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>`).join("")}<td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td><td>Full year</td></tr>`,
+    "</tbody>"
+  ];
+  document.getElementById("quarterly-table").innerHTML = rows.join("");
+}
+
+function renderInsights(model) {
+  document.getElementById("insight-list").innerHTML = model.insights.map((insight, index) => `
+    <div class="insight">
+      <div class="insight-badge">${index + 1}</div>
+      <p>${escapeHtml(insight)}</p>
+    </div>
+  `).join("");
+}
+
+function renderEntityTable(model) {
+  const rows = [
+    "<thead><tr><th>Business Entity</th><th>Product Category</th><th>Annual Forecast</th><th>% Share</th><th>Peak Volume</th><th>Status</th><th>Notes</th></tr></thead>",
+    "<tbody>",
+    ...model.entities.map(entity => {
+      const share = model.grandTotalAnnual ? entity.annualRevenue / model.grandTotalAnnual : 0;
+      const statusClass = entity.status.startsWith("Ramp-up") ? "status-ramp" : (entity.status === "Ongoing" ? "status-ongoing" : "status-stabilized");
+      return `
+        <tr>
+          <td><strong>${escapeHtml(entity.name)}</strong></td>
+          <td>${escapeHtml(entity.productCategory)}</td>
+          <td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>
+          <td class="num">${escapeHtml(formatPercent(share))}</td>
+          <td class="num">${escapeHtml(entity.peakQty ? `~${formatNumber(entity.peakQty)}` : "—")}</td>
+          <td class="center"><span class="status ${statusClass}">${escapeHtml(entity.status)}</span></td>
+          <td>${escapeHtml(entity.notes)}</td>
+        </tr>
+      `;
+    }),
+    `<tr class="total-row"><td colspan="2">Grand Total</td><td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td><td class="num">100.0%</td><td class="num">—</td><td class="center">—</td><td>Consolidated annual forecast</td></tr>`,
+    "</tbody>"
+  ];
+  document.getElementById("entity-table").innerHTML = rows.join("");
+}
+
+function renderMonthlyTable(model) {
+  const rows = [
+    `<thead><tr><th>Month</th>${model.entities.map(entity => `<th class="num">${escapeHtml(entity.shortName)}</th>`).join("")}<th class="num">Group Revenue</th><th class="num">MoM Change</th></tr></thead>`,
+    "<tbody>",
+    ...model.months.map((month, index) => {
+      const mom = model.momSeries[index];
+      return `
+        <tr>
+          <td><strong>${escapeHtml(month)}</strong></td>
+          ${model.entities.map(entity => `<td class="num">${escapeHtml(formatCrore(entity.monthlyRevenue[index]))}</td>`).join("")}
+          <td class="num"><strong>${escapeHtml(formatCrore(model.grandTotalMonthly[index]))}</strong></td>
+          <td class="num">${mom == null ? "—" : escapeHtml(formatSignedPercent(mom))}</td>
+        </tr>
+      `;
+    }),
+    `<tr class="total-row"><td>FY Total</td>${model.entities.map(entity => `<td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>`).join("")}<td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td><td class="num">Full year</td></tr>`,
+    "</tbody>"
+  ];
+  document.getElementById("monthly-table").innerHTML = rows.join("");
+}
+
+function renderProductTable(model) {
+  const productRows = model.entities.flatMap(entity => entity.productRows.map(product => ({ entity, product })));
+  const rows = [
+    "<thead><tr><th>Entity</th><th>Product / Line</th><th class=\"num\">Avg Qty / Month</th><th class=\"num\">Avg Price</th><th class=\"num\">Annual Forecast</th><th class=\"num\">Peak Monthly Revenue</th></tr></thead>",
+    "<tbody>",
+    ...productRows.map(item => `
+      <tr>
+        <td>${escapeHtml(item.entity.shortName)}</td>
+        <td><strong>${escapeHtml(item.product.name)}</strong></td>
+        <td class="num">${escapeHtml(item.product.qtyPerMonth ? formatNumber(item.product.qtyPerMonth) : "—")}</td>
+        <td class="num">${escapeHtml(item.product.avgPrice ? `Rs ${formatNumber(item.product.avgPrice)}` : "—")}</td>
+        <td class="num">${escapeHtml(formatCrore(item.product.annualValueRs))}</td>
+        <td class="num">${escapeHtml(formatCrore(Math.max(...item.product.monthlyValueRs, 0)))}</td>
+      </tr>
+    `),
+    "</tbody>"
+  ];
+  document.getElementById("product-table").innerHTML = rows.join("");
+}
+
+function openReportWindow(type) {
+  if (!workbookState.analysed) return;
+  const html = type === "onepager"
+    ? buildOnePagerReport(workbookState.analysed)
+    : buildDetailedReport(workbookState.analysed);
+
+  const reportWindow = window.open("", "_blank");
+  if (!reportWindow) {
+    showToast("Pop-up blocked. Please allow pop-ups for this report window.");
+    return;
+  }
+  reportWindow.document.open();
+  reportWindow.document.write(html);
+  reportWindow.document.close();
+}
+
+function downloadWordReport(type) {
+  if (!workbookState.analysed) return;
+  const model = workbookState.analysed;
+  const html = type === "onepager"
+    ? buildOnePagerReport(model, true)
+    : buildDetailedReport(model, true);
+  const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+  const link = document.createElement("a");
+  const safeCompany = (model.title || "Company").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
+  const safePeriod = (model.period || "Forecast").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${safeCompany}_${type === "onepager" ? "One_Pager" : "Detailed_Report"}_${safePeriod}.doc`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  showToast(`${type === "onepager" ? "One pager" : "Detailed report"} downloaded in Word format.`);
+}
+
+function buildOnePagerReport(model, forWord = false) {
+  const entityRows = model.entities.map(entity => `
+    <tr>
+      <td>${escapeHtml(entity.name)}</td>
+      <td>${escapeHtml(entity.productCategory)}</td>
+      <td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>
+      <td class="num">${escapeHtml(formatPercent(entity.annualRevenue / model.grandTotalAnnual))}</td>
+      <td class="num">${escapeHtml(entity.peakQty ? `~${formatNumber(entity.peakQty)}` : "—")}</td>
+      <td>${escapeHtml(entity.status)}</td>
+    </tr>
+  `).join("");
+
+  const quarterRows = model.quarters.map(quarter => `
+    <tr>
+      <td>${escapeHtml(quarter.label.replace(/[()]/g, ""))}</td>
+      <td class="num">${escapeHtml(formatCrore(quarter.total))}</td>
+      <td>${escapeHtml(quarter.commentary)}</td>
+    </tr>
+  `).join("");
+
+  const highlightRows = model.insights.map((insight, index) => `
+    <tr>
+      <td style="width:44px; text-align:center">${index + 1}</td>
+      <td>${escapeHtml(insight)}</td>
+    </tr>
+  `).join("");
+
+  return reportShell({
+    title: `${model.title} - One Pager`,
+    forWord,
+    body: `
+      <div class="report page onepager">
+        <section class="banner">
+          <div class="banner-top">${escapeHtml(model.title)}</div>
+          <h1>Sales Forecast Summary | ${escapeHtml(model.period)} (${escapeHtml(model.months[0])} - ${escapeHtml(model.months[model.months.length - 1])})</h1>
+          <div class="banner-sub">Consolidated group forecast generated from workbook: ${escapeHtml(model.sourceFile)}</div>
+        </section>
+
+        <section class="hero-strip">
+          <div>
+            <div class="mini-label">Consolidated Group Forecast</div>
+            <div class="hero-value">${escapeHtml(formatCrore(model.grandTotalAnnual))}</div>
+          </div>
+          <div class="hero-meta">
+            <div>${model.entities.length} Entities | ${model.manufacturingLocationCount || 0} Mfg. Locations | Multiple Product Lines</div>
+            <strong>Stabilized Monthly Run-Rate: ${escapeHtml(formatCrore(model.lastMonthRunRateAnnualised))} / Yr</strong>
+          </div>
+        </section>
+
+        <section>
+          <h2>Entity-Wise Annual Forecast</h2>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Business Entity</th>
+                <th>Product Category</th>
+                <th>Annual Forecast</th>
+                <th>% Share</th>
+                <th>Peak Volume</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${entityRows}
+              <tr class="total">
+                <td colspan="2">Grand Total</td>
+                <td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td>
+                <td class="num">100.0%</td>
+                <td class="num">—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Quarterly Revenue Phasing</h2>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Quarter</th>
+                <th>Revenue</th>
+                <th>Key Commentary</th>
+              </tr>
+            </thead>
+            <tbody>${quarterRows}</tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Key Highlights & Management Notes</h2>
+          <table class="report-table compact">
+            <thead>
+              <tr>
+                <th>Key Highlight</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>${highlightRows}</tbody>
+          </table>
+        </section>
+
+        <section class="disclaimer">
+          Forward-looking estimates based on the uploaded sales forecast workbook. Actual results may differ depending on ramp-up timelines, buyer commitments, commodity pricing, and execution.
+        </section>
+      </div>
+    `
+  });
+}
+
+function buildDetailedReport(model, forWord = false) {
+  const commentaryBullets = [
+    `The consolidated sales forecast for ${model.title} for ${model.period} stands at ${formatCrore(model.grandTotalAnnual)}, based on the uploaded management workbook.`,
+    `${model.largestEntity.name} contributes ${formatCrore(model.largestEntity.annualRevenue)} and remains the single largest revenue stream at ${formatPercent(model.largestEntity.annualRevenue / model.grandTotalAnnual)} of the group total.`,
+    ...model.entities.filter(entity => entity.status.startsWith("Ramp-up")).map(entity => `${entity.name} is expected to ramp up from ${entity.status.replace("Ramp-up ", "")}, creating the main early-year build in revenue.`),
+    `${model.months[model.peakMomIndex]} records the sharpest month-on-month change at ${formatSignedPercent(model.momSeries[model.peakMomIndex] || 0)}.`,
+    `Observed workbook price assumptions are broadly in the range of Rs ${formatNumber(model.priceRange.min || 0)} to Rs ${formatNumber(model.priceRange.max || 0)}.`
+  ];
+
+  const monthlyRows = model.months.map((month, index) => `
+    <tr>
+      <td>${escapeHtml(month)}</td>
+      <td class="num">${escapeHtml(formatCrore(model.grandTotalMonthly[index]))}</td>
+      <td class="num">${model.momSeries[index] == null ? "—" : escapeHtml(formatSignedPercent(model.momSeries[index]))}</td>
+    </tr>
+  `).join("");
+
+  const quarterRows = model.quarters.map(quarter => `
+    <tr>
+      <td>${escapeHtml(quarter.label)}</td>
+      ${quarter.entityTotals.map(value => `<td class="num">${escapeHtml(formatCrore(value))}</td>`).join("")}
+      <td class="num">${escapeHtml(formatCrore(quarter.total))}</td>
+    </tr>
+  `).join("");
+
+  const entityRows = model.entities.map(entity => `
+    <tr>
+      <td>${escapeHtml(entity.name)}</td>
+      <td>${escapeHtml(entity.productCategory)}</td>
+      <td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>
+    </tr>
+  `).join("");
+
+  const assumptionRows = [
+    "Quantities are based on the uploaded sales forecast and the monthly QTY / PRICE / VALUE blocks present in the workbook.",
+    "Selling prices are assumed as entered in the sheet and no separate escalation logic has been added in this HTML tool.",
+    "Ramp-up status is inferred from the first month with positive revenue for each entity total row.",
+    "Quarterly and MoM analytics are calculated directly from the month-wise GRAND TOTAL values in the workbook.",
+    "This output is prepared for internal review and management reporting use."
+  ].map(text => `<li>${escapeHtml(text)}</li>`).join("");
+
+  return reportShell({
+    title: `${model.title} - Detailed Report`,
+    forWord,
+    body: `
+      <div class="report detailed">
+        <section class="cover">
+          <div class="cover-brand">${escapeHtml(model.title)}</div>
+          <h1>Sales Forecast Summary Report</h1>
+          <div class="cover-sub">${escapeHtml(model.period)}</div>
+          <div class="cover-sub">(${escapeHtml(model.months[0])} - ${escapeHtml(model.months[model.months.length - 1])})</div>
+          <div class="cover-meta">Generated from workbook: ${escapeHtml(model.sourceFile)}</div>
+        </section>
+
+        <section>
+          <h2>1. Executive Summary</h2>
+          <p>This report presents the consolidated sales forecast for ${escapeHtml(model.title)} for ${escapeHtml(model.period)}. The projections are derived directly from the uploaded Excel workbook and reflect the month-wise sales values and entity totals available in that file.</p>
+          <div class="hero-strip">
+            <div>
+              <div class="mini-label">Group Consolidated Forecast</div>
+              <div class="hero-value">${escapeHtml(formatCrore(model.grandTotalAnnual))}</div>
+            </div>
+            <div class="hero-meta">
+              <div>${model.entities.length} Business Entities | Monthly forecast available for ${model.months.length} months</div>
+              <strong>${escapeHtml(formatCurrency(model.grandTotalAnnual))}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>1.1 Entity-wise Contribution at a Glance</h2>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Entity</th>
+                ${model.entities.map(entity => `<th>${escapeHtml(entity.shortName)}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Product Type</td>
+                ${model.entities.map(entity => `<td>${escapeHtml(entity.productCategory)}</td>`).join("")}
+              </tr>
+              <tr>
+                <td>Annual Forecast</td>
+                ${model.entities.map(entity => `<td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>`).join("")}
+              </tr>
+              <tr>
+                <td>% of Group Revenue</td>
+                ${model.entities.map(entity => `<td class="num">${escapeHtml(formatPercent(entity.annualRevenue / model.grandTotalAnnual))}</td>`).join("")}
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>2. Key Observations & Management Commentary</h2>
+          <ul class="report-list">${commentaryBullets.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ul>
+        </section>
+
+        <section>
+          <h2>3. Monthly Revenue Trend - Consolidated Group</h2>
+          <p>The table below presents the month-wise consolidated revenue forecast for ${escapeHtml(model.title)}.</p>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Group Revenue</th>
+                <th>Month-on-Month Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${monthlyRows}
+              <tr class="total">
+                <td>FY Total</td>
+                <td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td>
+                <td class="num">Full year</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>4. Quarterly Performance Summary</h2>
+          <p>The quarterly breakdown provides a phased view of revenue build-up across the year.</p>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Quarter</th>
+                ${model.entities.map(entity => `<th>${escapeHtml(entity.shortName)}</th>`).join("")}
+                <th>Grand Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${quarterRows}
+              <tr class="total">
+                <td>FY Total</td>
+                ${model.entities.map(entity => `<td class="num">${escapeHtml(formatCrore(entity.annualRevenue))}</td>`).join("")}
+                <td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>5. Business Unit-wise Annual Forecast</h2>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Business Unit</th>
+                <th>Product Category</th>
+                <th>Annual Forecast</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${entityRows}
+              <tr class="total">
+                <td colspan="2">Grand Total - ${escapeHtml(model.title)}</td>
+                <td class="num">${escapeHtml(formatCrore(model.grandTotalAnnual))}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>6. Key Assumptions & Disclaimer</h2>
+          <ul class="report-list">${assumptionRows}</ul>
+        </section>
+      </div>
+    `
+  });
+}
+
+function reportShell({ title, body, forWord = false }) {
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(title)}</title>
+${forWord ? '<xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml>' : ""}
+<style>
+  body{margin:0;font-family:Segoe UI, Arial, sans-serif;background:#edf3f9;color:#21334a}
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:10;
+    display:flex;
+    gap:10px;
+    justify-content:flex-end;
+    padding:14px 18px;
+    background:rgba(15,39,71,.95);
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+  }
+  .toolbar button{
+    border:none;
+    border-radius:10px;
+    padding:10px 14px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .toolbar .print{background:#cfaa4a;color:#2b240e}
+  .toolbar .download{background:#dceaf9;color:#17345f}
+  .report{
+    width:min(1120px, calc(100vw - 32px));
+    margin:22px auto 32px;
+    background:#fff;
+    box-shadow:0 20px 40px rgba(23,52,95,.12);
+    border-radius:18px;
+    padding:34px 42px 40px;
+  }
+  .onepager{max-width:1180px}
+  .banner{
+    background:linear-gradient(135deg, #0f2747, #17345f);
+    border-radius:16px;
+    color:#fff;
+    padding:28px 30px;
+    margin-bottom:18px;
+  }
+  .banner-top{
+    font-size:14px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#bfd7f0;
+    margin-bottom:10px;
+  }
+  .banner h1, .cover h1{
+    margin:0;
+    font-size:34px;
+    line-height:1.15;
+  }
+  .banner-sub{
+    margin-top:10px;
+    color:#dbe9f6;
+  }
+  .hero-strip{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin:16px 0 26px;
+    padding:20px 24px;
+    border-radius:16px;
+    background:linear-gradient(135deg, #102b4f, #17345f);
+    color:#fff;
+  }
+  .mini-label{
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-size:12px;
+    color:#a9c6e5;
+    margin-bottom:8px;
+  }
+  .hero-value{
+    font-size:42px;
+    font-weight:800;
+    color:#f1df9f;
+  }
+  .hero-meta{
+    text-align:right;
+    font-size:14px;
+    line-height:1.65;
+    color:#d6e4f3;
+  }
+  .hero-meta strong{
+    color:#fff;
+    display:block;
+  }
+  section{margin-bottom:24px}
+  h2{
+    margin:0 0 12px;
+    padding-bottom:8px;
+    border-bottom:2px solid #d6e4f3;
+    color:#17345f;
+    font-size:22px;
+  }
+  p{
+    line-height:1.7;
+    color:#445b75;
+  }
+  .report-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  .report-table th, .report-table td{
+    border:1px solid #d5e2ef;
+    padding:10px 12px;
+    vertical-align:top;
+  }
+  .report-table th{
+    background:#17345f;
+    color:#fff;
+    text-align:left;
+    font-size:11px;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+  }
+  .report-table tbody tr:nth-child(even) td{background:#f8fbff}
+  .report-table .total td{
+    background:#0f2747 !important;
+    color:#fff;
+    font-weight:700;
+  }
+  .report-table .num{text-align:right}
+  .report-list{
+    margin:0;
+    padding-left:20px;
+    color:#445b75;
+  }
+  .report-list li{
+    margin-bottom:10px;
+    line-height:1.7;
+  }
+  .cover{
+    text-align:center;
+    padding:90px 30px 80px;
+    background:linear-gradient(180deg, #f7fbff 0%, #eef5fc 100%);
+    border-radius:16px;
+    margin-bottom:28px;
+  }
+  .cover-brand{
+    text-transform:uppercase;
+    color:#17345f;
+    font-size:15px;
+    letter-spacing:1.2px;
+    margin-bottom:14px;
+  }
+  .cover-sub{
+    margin-top:8px;
+    color:#59728d;
+    font-size:18px;
+  }
+  .cover-meta{
+    margin-top:26px;
+    color:#7c93aa;
+    font-size:14px;
+  }
+  .disclaimer{
+    padding:14px 16px;
+    border-radius:12px;
+    background:#fff7df;
+    border-left:4px solid #cfaa4a;
+    color:#735f23;
+    font-size:13px;
+    line-height:1.65;
+  }
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .report{
+      width:auto;
+      margin:0;
+      box-shadow:none;
+      border-radius:0;
+      padding:16px 18px 22px;
+    }
+    .cover{page-break-after:always}
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar" style="${forWord ? "display:none" : ""}">
+    <button class="download" onclick="downloadCurrentHtml()">Download HTML</button>
+    <button class="download" onclick="downloadCurrentWord()">Download Word</button>
+    <button class="print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  ${body}
+  <script>
+    function downloadCurrentHtml() {
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = ${JSON.stringify(title.replace(/\s+/g, "_"))} + ".html";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+    function downloadCurrentWord() {
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob(["\\ufeff", html], { type: "application/msword" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = ${JSON.stringify(title.replace(/\s+/g, "_"))} + ".doc";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+  <\/script>
+</body>
+</html>
+  `;
+}
+
+function extractMonthlyValues(row, columns, multiplier) {
+  return columns.map(column => safeNumber(row[column]) * multiplier);
+}
+
+function averageNonZero(values) {
+  const filtered = values.filter(value => value > 0);
+  if (!filtered.length) return 0;
+  return filtered.reduce((sum, value) => sum + value, 0) / filtered.length;
+}
+
+function getPriceRange(entities) {
+  const prices = entities.flatMap(entity => entity.productRows.map(product => product.avgPrice)).filter(value => value > 0);
+  if (!prices.length) return { min: 0, max: 0 };
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+}
+
+function safeNumber(value) {
+  if (value == null || value === "" || value === "#DIV/0!") return 0;
+  const parsed = Number(String(value).replace(/,/g, ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function isProductRow(row) {
+  const label = String(row.A || "").trim();
+  if (!label) return false;
+  if (/^TOTAL\s+/i.test(label) || /^GRAND TOTAL$/i.test(label)) return false;
+  if (/^MONTHS$/i.test(label) || /^PROJECTIONS$/i.test(label)) return false;
+  if (/^\d+(\.\d+)?$/.test(label)) return false;
+  return true;
+}
+
+function inferPeriod(months) {
+  if (months.length < 2) return "Forecast Period";
+  const start = months[0].split("-")[1];
+  const end = months[months.length - 1].split("-")[1];
+  return `FY 20${start}-20${end}`;
+}
+
+function normaliseText(value) {
+  return String(value || "").trim().replace(/\s+/g, " ").toUpperCase();
+}
+
+function excelSerialToMonthYear(serial) {
+  if (!Number.isFinite(serial) || serial <= 0) return "Unknown";
+  const base = new Date(Date.UTC(1899, 11, 30));
+  base.setUTCDate(base.getUTCDate() + Math.round(serial));
+  return base.toLocaleString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" }).replace(" ", "-");
+}
+
+function compareExcelColumns(a, b) {
+  return excelColumnToIndex(a) - excelColumnToIndex(b);
+}
+
+function excelColumnToIndex(column) {
+  return column.split("").reduce((sum, char) => sum * 26 + (char.charCodeAt(0) - 64), 0);
+}
+
+function formatCrore(value) {
+  return `Rs ${(value / 10000000).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Cr`;
+}
+
+function formatCroreShort(value) {
+  return `${(value / 10000000).toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Cr`;
+}
+
+function formatCurrency(value) {
+  return `Rs ${Math.round(value).toLocaleString("en-IN")}`;
+}
+
+function formatNumber(value) {
+  return Math.round(value).toLocaleString("en-IN");
+}
+
+function formatPercent(value) {
+  return `${(value * 100).toFixed(1)}%`;
+}
+
+function formatSignedPercent(value) {
+  const sign = value >= 0 ? "+" : "";
+  return `${sign}${value.toFixed(1)}%`;
+}
+
+function escapeHtml(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+</script>
+</body>
+</html>
